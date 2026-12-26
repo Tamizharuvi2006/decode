@@ -29,6 +29,14 @@ function CircuitDrawing({ paths, bridge = false }: { paths: string[]; bridge?: b
               path={path}
             />
           </circle>}
+          {quiet && bridge && (
+            <circle
+              className={'mobile-circuit-pulse ' + (index ? 'pulse-right' : 'pulse-left')}
+              cx={index ? 360 : 0}
+              cy="8"
+              r="2"
+            />
+          )}
         </g>
       ))}
     </svg>

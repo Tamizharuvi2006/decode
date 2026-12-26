@@ -43,6 +43,24 @@
   fill: #9554bc;
   filter: drop-shadow(0 0 4px #a96ed3);
 }
+.mobile-circuit-pulse {
+  fill: #9554bc;
+  animation: bridge-pulse-left 3.8s ease-in-out infinite;
+}
+.mobile-circuit-pulse.pulse-right {
+  animation-name: bridge-pulse-right;
+  animation-delay: -1.9s;
+}
+@keyframes bridge-pulse-left {
+  0% { transform: translateX(0); opacity: 0; }
+  25%, 70% { opacity: 0.8; }
+  100% { transform: translateX(60px); opacity: 0; }
+}
+@keyframes bridge-pulse-right {
+  0% { transform: translateX(0); opacity: 0; }
+  25%, 70% { opacity: 0.8; }
+  100% { transform: translateX(-60px); opacity: 0; }
+}
 .circuit-bridge {
   display: none;
   top: 0;
@@ -59,7 +77,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .circuit-pulse {
+  .circuit-pulse,
+  .mobile-circuit-pulse {
     display: none;
   }
 }

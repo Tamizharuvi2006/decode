@@ -74,7 +74,15 @@ export function CursorGrid({ ambient = false }: { ambient?: boolean }) {
     }
 
     function flowOffset() {
-      if (lowPower.matches) return -(host?.getBoundingClientRect().top ?? 0);
+      if (lowPower.matches) {
+        if (!flow || flow.playState === 'idle') {
+          flow = document.getAnimations().find(
+            (a) => a instanceof CSSAnimation && a.animationName === 'mobile-grid-drift',
+          );
+        }
+        const phase = Number(flow?.currentTime || 0) % 8000;
+        return phase * 320 / 8000 - (host?.getBoundingClientRect().top ?? 0);
+      }
       if (!flow || flow.playState === 'idle') {
         flow = document.getAnimations().find(
           (a) => a instanceof CSSAnimation && a.animationName === 'flow-grid-up',

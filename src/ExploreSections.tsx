@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CircuitBridge, CircuitRails } from './SectionCircuit';
 import './explore.css';
 
 const examples = {
@@ -42,6 +43,7 @@ export function ExploreSections({ onTry }: { onTry: (value: string) => void }) {
 
   return (
     <div className="explore">
+      <CircuitRails />
       <section id="guide" className="explore-section anatomy-section">
         <div className="explore-inner">
           <div className="explore-heading">
@@ -65,7 +67,8 @@ export function ExploreSections({ onTry }: { onTry: (value: string) => void }) {
               {example.segments.map(([code, label], index) => (
                 <button type="button" key={label} aria-pressed={active === index} onClick={() => setActive(index)}>
                   <strong>{code}</strong>
-                  <span>{label}</span>
+                  <span className="segment-label">{label}</span>
+                  {active === index && <span className="mobile-segment-help">{example.segments[index][2]}</span>}
                 </button>
               ))}
             </div>
@@ -82,6 +85,7 @@ export function ExploreSections({ onTry }: { onTry: (value: string) => void }) {
       </section>
 
       <section className="explore-section profile-section" aria-labelledby="profile-title">
+        <CircuitBridge />
         <div className="explore-inner profile-layout">
           <div className="explore-heading">
             <span className="eyebrow"><i /> Company Intelligence</span>
@@ -104,6 +108,7 @@ export function ExploreSections({ onTry }: { onTry: (value: string) => void }) {
       </section>
 
       <section className="explore-section workflow-section" aria-labelledby="workflow-title">
+        <CircuitBridge />
         <div className="explore-inner">
           <div className="explore-heading">
             <span className="eyebrow"><i /> Workflow</span>

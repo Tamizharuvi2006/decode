@@ -1,5 +1,73 @@
 .explore {
+  position: relative;
+  isolation: isolate;
   border-top: 1px solid #e5dced;
+}
+.circuit-rails,
+.circuit-bridge {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+.circuit-rails {
+  inset: 0;
+}
+.circuit-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: max(0px, calc((100% - 1320px) / 2));
+  width: min(120px, calc((100% - 1000px) / 2 - 12px));
+  mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 94%, transparent);
+}
+.circuit-rail-right {
+  left: auto;
+  right: max(0px, calc((100% - 1320px) / 2));
+  transform: scaleX(-1);
+}
+.circuit-rail svg,
+.circuit-bridge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.circuit-line {
+  fill: none;
+  stroke: #ae87c9;
+  stroke-width: 1;
+  stroke-opacity: 0.43;
+  vector-effect: non-scaling-stroke;
+}
+.circuit-pulse {
+  fill: #9554bc;
+  filter: drop-shadow(0 0 4px #a96ed3);
+}
+.circuit-bridge {
+  display: none;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 36px;
+}
+@media (max-width: 1199px) {
+  .circuit-rails {
+    display: none;
+  }
+  .circuit-bridge {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .circuit-pulse {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .circuit-rails,
+  .circuit-bridge {
+    display: none;
+  }
 }
 .explore .explore-section {
   width: 100%;
@@ -139,6 +207,9 @@
 .anatomy-parts button span {
   font-size: 13px;
 }
+.anatomy-parts .mobile-segment-help {
+  display: none;
+}
 .anatomy-parts button[aria-pressed='true'] {
   color: #64297b;
   background: #e9d8f5;
@@ -256,6 +327,50 @@
 .workflow-section {
   background: #f8f5fc;
 }
+.profile-section,
+.workflow-section {
+  position: relative;
+}
+.profile-section::before,
+.workflow-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, #b99bd329 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(0deg, #b99bd329 0 1px, transparent 1px 20px),
+    linear-gradient(to bottom, #e9ddf54d, transparent);
+  mask-image: radial-gradient(ellipse 65% 100% at 50% 0%, #000, transparent);
+}
+.profile-section::after,
+.workflow-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100% - 32px, 1000px);
+  height: 10px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, #a16bc4 0 2px, #ddc7ed 3px, transparent 5px),
+    radial-gradient(circle at calc(50% - 10px) 50%, #c6a7dd 0 1px, transparent 2px),
+    radial-gradient(circle at calc(50% + 10px) 50%, #c6a7dd 0 1px, transparent 2px),
+    linear-gradient(90deg, transparent, #ddcdea 24%, #b58bce 50%, #ddcdea 76%, transparent)
+      center / 100% 1px no-repeat;
+}
+@media (forced-colors: active) {
+  .profile-section::before,
+  .profile-section::after,
+  .workflow-section::before,
+  .workflow-section::after {
+    display: none;
+  }
+}
 .workflow-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -304,14 +419,134 @@
     padding: 18px;
   }
 }
+@media (max-width: 600px) {
+  .profile-section::before,
+  .workflow-section::before {
+    height: 34px;
+  }
+  .explore .explore-section {
+    padding: 44px 16px;
+  }
+  .anatomy-section .explore-heading {
+    text-align: left;
+  }
+  .explore-heading h2 {
+    font-size: clamp(26px, 7vw, 36px);
+  }
+  .explore-heading p {
+    font-size: 16px;
+    margin-top: 10px;
+  }
+  .anatomy-board {
+    margin-top: 22px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .board-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .board-header > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .board-header strong {
+    font-size: clamp(14px, 4.1vw, 19px);
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+  .anatomy-parts,
+  .anatomy-parts.llp-parts {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 16px;
+  }
+  .anatomy-parts button {
+    display: grid;
+    grid-template-columns: 7ch minmax(0, 1fr);
+    align-items: center;
+    justify-content: start;
+    gap: 4px 12px;
+    min-height: 48px;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .anatomy-parts button strong {
+    font-size: 16px;
+  }
+  .anatomy-parts button .segment-label {
+    font-size: 14px;
+  }
+  .anatomy-parts button[aria-pressed='true'] {
+    box-shadow: inset 3px 0 #8d48aa;
+  }
+  .anatomy-parts .mobile-segment-help {
+    display: block;
+    grid-column: 1 / -1;
+    padding-top: 4px;
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 450;
+  }
+  .anatomy-board > .segment-detail {
+    display: none;
+  }
+  .board-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .profile-layout {
+    gap: 22px;
+  }
+  .sample-name > div {
+    min-width: 0;
+  }
+  .profile-sample {
+    padding: 16px;
+  }
+  .sample-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: 6px;
+  }
+  .sample-fields > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #eee7f3;
+  }
+  .sample-fields dd {
+    max-width: none;
+    text-align: left;
+    margin: 0;
+  }
+  .workflow-cards {
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .workflow-card {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 14px;
+  }
+  .workflow-card h3 {
+    margin: 0;
+    align-self: center;
+  }
+  .workflow-card p {
+    grid-column: 2;
+  }
+  .privacy-strip {
+    padding: 14px;
+  }
+}
 @media (max-width: 400px) {
   .explore .explore-section {
     padding-inline: 14px;
-  }
-  .anatomy-board {
-    padding: 14px;
-  }
-  .anatomy-parts button span {
-    font-size: 12px;
   }
 }

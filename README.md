@@ -33,7 +33,9 @@ npm audit
 
 ## Architecture
 
-The React and Vite client runs the validation engine in `src/core/` using local reference maps in `src/data/`. The optional `api/company-lookup.ts` Vercel function uses server-only credentials. Its Redis integration in `server/` provides shared request limits, atomic budgets, caching and lease-based deduplication. The validator continues working if the function or external services are unavailable.
+The React and Vite client runs the validation engine in `src/core/` using local reference maps in `src/data/`. The optional `api/company-lookup.mjs` Vercel function uses server-only credentials. Its source and Redis integration in `server/` provide shared request limits, atomic budgets, caching and lease-based deduplication. The validator continues working if the function or external services are unavailable.
+
+The API entry point is bundled for Node ESM. After editing server code, run `npm run build:api` and commit the regenerated `api/company-lookup.mjs` alongside the source. The test suite checks that the bundle is current and loads in standalone Node.
 
 ## Deployment
 

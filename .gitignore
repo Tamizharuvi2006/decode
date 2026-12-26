@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+*.local
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# Local deployment state and QA evidence
+.vercel/
+qa/
+review/
+/*.jpg
+/PHASE*.md
+!/PHASE4_2_LIVE_REDIS_QA.md
+!/PHASE4_3_DEPLOYMENT_READINESS.md
+/UI_DESIGN_PLAN.md
+/REQUIREMENTS.md
+/TODO.md
+*.log
+.DS_Store
+Thumbs.db

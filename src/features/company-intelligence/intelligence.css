@@ -1,0 +1,206 @@
+.intelligence { margin-top:18px; padding-top:14px; border-top:1px solid var(--line,#e5e1ed); }
+.intelligence h3 { margin:0 0 5px; }
+.intelligence > p { margin:5px 0; }
+.intelligence button { margin:6px 0; }
+.intelligence .source-note { font-size:14px; }
+.company-profile { margin-top:12px; overflow-wrap:anywhere; }
+.profile-heading { display:flex; align-items:flex-start; gap:10px; }
+.profile-heading svg { flex:none; margin-top:5px; color:var(--accent,#6540c3); }
+.company-profile h4 { font-size:clamp(22px,3vw,30px); line-height:1.2; letter-spacing:-.035em; margin:0 0 4px; }
+.profile-heading code { font-size:14px; }
+.profile-status { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:9px 0 3px; font-size:13px; }
+.status-pill { display:inline-block; border:1px solid #c6b8e5; border-radius:20px; padding:2px 9px; color:#493278; background:#f1ecfa; font-weight:650; }
+.status-active { color:#17603b; background:#e7f5eb; border-color:#b5ddc1; }
+.profile-meta { margin:4px 0; font-size:14px; }
+.company-profile section { margin:10px 0 0; padding-top:9px; border-top:1px solid var(--line,#e5e1ed); }
+.company-profile h5 { font-size:15px; margin:0 0 5px; }
+.company-profile dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr)); gap:7px 14px; padding:0; border:0; margin:0; }
+.company-profile dt { font-size:13px; }
+.company-profile dd { margin:2px 0 0; font-weight:650; }
+.company-profile section:has(h5):nth-last-child(2) dl { grid-template-columns:1fr; }
+.profile-source { font-size:13px; }
+.profile-source p { margin:3px 0; }
+@media(max-width:420px) {
+  .company-profile dl { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 9px; }
+  .company-profile section { margin-top:8px; padding-top:7px; }
+  .profile-heading { gap:7px; }
+}
+
+
+/* Override the page-section spacing inside the compact profile. */
+.intelligence { padding:14px 0 0; }
+.company-profile section { padding:9px 0 0; }
+.company-profile dl > div { display:block; min-width:0; }
+@media(max-width:420px) {
+  .company-profile section { padding-top:7px; }
+}
+
+/* Company lookup summaries and temporary service notices */
+.lookup-result { margin: 0 0 14px; padding: 14px 0 0; border-top: 0; overflow-wrap: anywhere; }
+.intelligence .registered-name { font-size: clamp(23px, 3.4vw, 34px); line-height: 1.18; letter-spacing: -.035em; margin: 0 0 5px; }
+.lookup-result > code { font-size: 15px; }
+.lookup-result .match-status { color: var(--muted); font-size: 14px; margin: 5px 0 10px; }
+.lookup-result .lookup-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); gap: 8px 16px; margin: 8px 0; padding: 0; border: 0; }
+.lookup-fields dt { font-size: 13px; color: var(--muted); }
+.lookup-fields dd { font-weight: 650; margin: 1px 0 0; }
+.lookup-notice { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; margin: 8px 0; background: #faf5e9; border: 1px solid #e7d9b8; border-radius: 9px; color: #554522; font-size: 14px; }
+.lookup-notice svg { flex: none; margin-top: 2px; }
+.lookup-notice p { margin: 0; }
+.lookup-notice p + p { margin-top: 2px; }
+.lookup-notice button { margin: 6px 0 0; }
+@media(max-width: 420px) {
+  .lookup-result .lookup-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Keep desktop grids intact. On small screens, give each value the full content width. */
+.mobile-profile-label,
+.mobile-profile-status {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .intelligence,
+  .company-profile {
+    min-width: 0;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .company-profile dl > div,
+  .lookup-fields > div {
+    display: block;
+    min-width: 0;
+  }
+
+  .company-profile dd,
+  .lookup-fields dd {
+    max-width: none;
+    text-align: left;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .profile-office dl,
+  .profile-source {
+    width: 100%;
+  }
+
+  .profile-office dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .company-profile .capital-amount {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 479px) {
+  .lookup-result {
+    margin-bottom: 10px;
+    padding-top: 12px;
+  }
+
+  .mobile-profile-label {
+    display: block;
+    margin: 0 0 7px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .lookup-result .registered-name {
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+
+  .lookup-result > code,
+  .profile-heading code {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-profile-status {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 10px 0 4px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .lookup-result .lookup-fields,
+  .company-profile dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  .lookup-result .lookup-fields {
+    margin: 10px 0;
+  }
+
+  .company-profile dl > div {
+    display: block;
+  }
+
+  .company-profile dt,
+  .lookup-fields dt {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .company-profile dd,
+  .lookup-fields dd {
+    margin: 2px 0 0;
+    line-height: 1.45;
+  }
+
+  .company-profile section {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+
+  .company-profile h5 {
+    margin-bottom: 7px;
+    font-size: 16px;
+  }
+
+  .company-profile .capital-amount {
+    font-size: clamp(18px, 4.8vw, 22px);
+  }
+
+  .company-profile .long-amount {
+    font-size: clamp(11px, 3.6vw, 17px);
+  }
+
+  .intelligence button {
+    min-height: 44px;
+  }
+
+  .profile-source p {
+    margin: 4px 0;
+  }
+}
+
+
+/* Short summary fields can share a row once the card has enough room. */
+@media (min-width: 360px) and (max-width: 479px) {
+  .lookup-result .lookup-fields > div {
+    display: grid;
+    grid-template-columns: minmax(92px, 0.7fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .lookup-result .lookup-fields dd {
+    margin: 0;
+  }
+}

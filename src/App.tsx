@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { decodeInput, parseInput } from './core/smartInput';
-import { validateIdentifier } from './core';
-import { Anatomy, Results } from './Results';
+import { Results } from './Results';
+import { ExploreSections } from './ExploreSections';
 import { CursorGrid } from './CursorGrid';
 import { autoCompanyLookup, companyLookupAvailable } from './features/company-intelligence/lookupPolicy';
 import './styles.css';
@@ -13,32 +13,6 @@ const examples = {
   LLPIN: llp,
   'Bulk identifiers': ['L17110MH1973PLC019786', company, llp, 'AAA-12O4'].join('\n'),
 };
-
-function Guide() {
-  const [sample, setSample] = useState(company);
-  const result = validateIdentifier(sample);
-  return (
-    <section id="guide">
-      <h2>How it works</h2>
-      <p>
-        <b>CIN</b> · A Corporate Identity Number describes a company in six parts.
-      </p>
-      <p>
-        <b>LLPIN</b> · A Limited Liability Partnership Identification Number uses a prefix and
-        serial number.
-      </p>
-      <div className="examples">
-        Explore an example
-        {[company, llp].map((id) => (
-          <button key={id} aria-pressed={sample === id} onClick={() => setSample(id)}>
-            {id === company ? 'CIN' : 'LLPIN'}
-          </button>
-        ))}
-      </div>
-      <Anatomy key={sample} result={result} />
-    </section>
-  );
-}
 
 function Footer() {
   return (
@@ -246,7 +220,13 @@ export default function App() {
             <a href="#top">Back to input ↑</a>
           </section>
         )}
-        <Guide />
+        <ExploreSections onTry={(value) => {
+          edit(value);
+          document.getElementById('top')?.scrollIntoView({
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+          });
+          field.current?.focus({ preventScroll: true });
+        }} />
         <Footer />
       </main>
     </>

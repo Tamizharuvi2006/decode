@@ -1,0 +1,317 @@
+.explore {
+  border-top: 1px solid #e5dced;
+}
+.explore .explore-section {
+  width: 100%;
+  max-width: none;
+  padding: clamp(56px, 7vw, 104px) 20px;
+  border: 0;
+}
+.explore #guide {
+  width: 100%;
+  max-width: none;
+}
+.explore-inner {
+  width: min(100%, 1000px);
+  margin: 0 auto;
+}
+.anatomy-section {
+  background: radial-gradient(ellipse at 50% 0%, #eee3fa 0%, transparent 58%), #f8f5fc;
+}
+.explore-heading h2 {
+  margin: 10px 0 0;
+  font-size: clamp(30px, 4.1vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-weight: 680;
+}
+.explore-heading p {
+  max-width: 530px;
+  margin: 14px 0 0;
+  font-size: 17px;
+}
+.eyebrow,
+.board-label {
+  color: #70408a;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #9050ad;
+  box-shadow: 0 0 0 3px #e8d9f2;
+}
+.anatomy-section .explore-heading {
+  text-align: center;
+}
+.anatomy-section .explore-heading p {
+  margin-inline: auto;
+}
+.anatomy-board,
+.profile-sample {
+  border: 1px solid #dcd0e7;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 16px 46px #4c286510, 0 2px 6px #4c286508;
+}
+.anatomy-board {
+  margin: 32px auto 0;
+  padding: clamp(18px, 3vw, 32px);
+  max-width: 940px;
+}
+.board-header,
+.board-footer,
+.sample-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.board-header strong {
+  display: block;
+  margin-top: 5px;
+  font: 650 clamp(17px, 2.6vw, 24px)/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+.kind-switch {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 11px;
+  background: #f2edf7;
+}
+.kind-switch button {
+  min-height: 36px;
+  border: 0;
+  padding: 6px 13px;
+  background: transparent;
+  color: #665473;
+  font-size: 14px;
+}
+.kind-switch button[aria-pressed='true'] {
+  color: #663278;
+  background: white;
+  box-shadow: 0 1px 4px #35224620;
+}
+.anatomy-parts {
+  display: grid;
+  grid-template-columns: 0.8fr 1.35fr 0.85fr 1.15fr 1.1fr 1.4fr;
+  gap: 1px;
+  margin-top: 24px;
+  padding: 1px;
+  border-radius: 12px;
+  background: #dcd1e5;
+  overflow: clip;
+}
+.anatomy-parts.llp-parts {
+  grid-template-columns: 1fr 0.7fr 1fr;
+}
+.anatomy-parts button {
+  min-width: 0;
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 0;
+  padding: 10px 3px;
+  background: #faf7fd;
+  color: #534361;
+}
+.anatomy-parts button:nth-child(even) {
+  background: #f3f0fa;
+}
+.anatomy-parts button strong {
+  font: 700 clamp(17px, 2.5vw, 24px)/1.2 var(--mono);
+}
+.anatomy-parts button span {
+  font-size: 13px;
+}
+.anatomy-parts button[aria-pressed='true'] {
+  color: #64297b;
+  background: #e9d8f5;
+  box-shadow: inset 0 -3px #8d48aa;
+}
+.anatomy-parts button:focus-visible {
+  outline-offset: -4px;
+}
+.segment-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 18px;
+  background: #f8f3fc;
+  border: 1px solid #e7d9f1;
+  border-radius: 12px;
+}
+.segment-index,
+.step-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  color: #71358a;
+  background: #eadcf5;
+  border-radius: 10px;
+  font: 650 14px/1 var(--mono);
+}
+.segment-detail strong,
+.privacy-strip strong {
+  color: #30213d;
+}
+.segment-detail p,
+.privacy-strip p {
+  margin: 3px 0 0;
+}
+.board-footer {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.board-footer button {
+  color: #71358a;
+  border-color: #d8c8e2;
+}
+.profile-section {
+  background: #fff;
+}
+.profile-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: clamp(30px, 6vw, 80px);
+}
+.profile-note {
+  display: block;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.profile-sample {
+  padding: clamp(20px, 3vw, 30px);
+}
+.sample-status {
+  padding: 4px 10px;
+  color: #6c397f;
+  background: #f1e6f9;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.sample-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+}
+.sample-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eadcf5;
+  color: #71358a;
+  font-weight: 700;
+  font-size: 22px;
+}
+.sample-name strong,
+.sample-name code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.sample-name strong {
+  line-height: 1.3;
+}
+.sample-name code {
+  margin-top: 4px;
+  font: 500 13px/1.5 var(--mono);
+  color: var(--muted);
+}
+.sample-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 12px;
+}
+.sample-fields dd {
+  margin: 2px 0 0;
+}
+.profile-sample small {
+  color: var(--muted);
+}
+.workflow-section {
+  background: #f8f5fc;
+}
+.workflow-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.workflow-card {
+  padding: 22px;
+  border: 1px solid #dfd5e8;
+  border-radius: 16px;
+  background: white;
+}
+.workflow-card h3 {
+  margin: 18px 0 6px;
+  font-size: 19px;
+}
+.workflow-card p {
+  margin: 0;
+  font-size: 15px;
+}
+.privacy-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding: 18px 22px;
+  border: 1px solid #dfd5e8;
+  border-radius: 14px;
+  background: #f0e8f8;
+  font-size: 14px;
+}
+@media (max-width: 720px) {
+  .profile-layout,
+  .workflow-cards {
+    grid-template-columns: 1fr;
+  }
+  .anatomy-parts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .anatomy-parts button {
+    min-height: 68px;
+  }
+  .workflow-card {
+    padding: 18px;
+  }
+}
+@media (max-width: 400px) {
+  .explore .explore-section {
+    padding-inline: 14px;
+  }
+  .anatomy-board {
+    padding: 14px;
+  }
+  .anatomy-parts button span {
+    font-size: 12px;
+  }
+}

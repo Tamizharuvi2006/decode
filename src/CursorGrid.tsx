@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { lowPowerQuery } from './motionPreferences';
 
 const lifetime = 1600;
 const ambientLifetime = 2600;
@@ -46,8 +47,10 @@ export function CursorGrid({ ambient = false }: { ambient?: boolean }) {
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const forced = matchMedia('(forced-colors: active)');
+    const lowPower = matchMedia(lowPowerQuery);
     let bursts: Burst[] = [];
     let frame = 0;
+    let drawTimer: ReturnType<typeof setTimeout> | undefined;
     let lastX = -Infinity;
     let lastY = -Infinity;
     let lastTime = 0;
@@ -55,19 +58,23 @@ export function CursorGrid({ ambient = false }: { ambient?: boolean }) {
     let width = 0;
     let height = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let active = false;
+    const initialRect = host.getBoundingClientRect();
+    let inView = initialRect.bottom > -160 && initialRect.top < innerHeight + 160;
 
     function resize() {
-      if (!canvas || !ctx || !host) return;
+      if (!canvas || !ctx || !host || !active) return;
       const rect = host.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      const scale = Math.min(devicePixelRatio || 1, 2);
+      const scale = lowPower.matches ? 1 : Math.min(devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
     }
 
     function flowOffset() {
+      if (lowPower.matches) return -(host?.getBoundingClientRect().top ?? 0);
       if (!flow || flow.playState === 'idle') {
         flow = document.getAnimations().find(
           (a) => a instanceof CSSAnimation && a.animationName === 'flow-grid-up',
@@ -80,7 +87,7 @@ export function CursorGrid({ ambient = false }: { ambient?: boolean }) {
       frame = 0;
       if (!canvas || !ctx || !host) return;
       ctx.clearRect(0, 0, width, height);
-      if (reduced.matches || forced.matches) {
+      if (!active || reduced.matches || forced.matches) {
         bursts = [];
         return;
       }
@@ -104,7 +111,7 @@ export function CursorGrid({ ambient = false }: { ambient?: boolean }) {
         ctx.fillRect(origin.x - 14, origin.y - 14, 28, 28);
         ctx.fillStyle = '#a35bdb';
         ctx.shadowColor = '#9c4bdf';
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = lowPower.matches ? 0 : 12;
         ctx.beginPath();
         ctx.arc(origin.x, origin.y, 3.5, 0, tau);
         ctx.fill();
@@ -129,10 +136,11 @@ export function CursorGrid({ ambient = false }: { ambient?: boolean }) {
             gradient.addColorStop(1, '#b477ed');
             ctx.strokeStyle = gradient;
             ctx.lineWidth = b.ambient ? 1.6 : 2.2;
-            ctx.shadowBlur = b.ambient ? 7 : 10;
+            ctx.shadowBlur = lowPower.matches ? 0 : b.ambient ? 7 : 10;
             ctx.beginPath();
             ctx.moveTo(start.x, start.y);
-            for (let t = tail + 0.1; t < progress; t += 0.1) {
+            const step = lowPower.matches ? 0.25 : 0.1;
+            for (let t = tail + step; t < progress; t += step) {
               const p = pointAt(t);
               ctx.lineTo(p.x, p.y);
             }
@@ -146,11 +154,23 @@ export function CursorGrid({ ambient = false }: { ambient?: boolean }) {
         }
         ctx.restore();
       }
-      if (bursts.length) frame = requestAnimationFrame(draw);
+      if (bursts.length) requestDraw();
+    }
+
+    function requestDraw() {
+      if (!active || frame || drawTimer) return;
+      if (lowPower.matches) {
+        drawTimer = setTimeout(() => {
+          drawTimer = undefined;
+          frame = requestAnimationFrame(draw);
+        }, 40);
+      } else {
+        frame = requestAnimationFrame(draw);
+      }
     }
 
     function move(event: PointerEvent) {
-      if (event.pointerType === 'touch' || reduced.matches || forced.matches || !host) return;
+      if (!active || event.pointerType === 'touch' || !host) return;
       const now = performance.now();
       if (now - lastTime < 65 || Math.hypot(event.clientX - lastX, event.clientY - lastY) < 19) return;
       lastX = event.clientX;
@@ -162,42 +182,92 @@ export function CursorGrid({ ambient = false }: { ambient?: boolean }) {
         const oldest = bursts.findIndex((b) => !b.ambient);
         bursts.splice(oldest, 1);
       }
-      if (!frame) frame = requestAnimationFrame(draw);
+      requestDraw();
     }
 
     function pulse() {
-      if (!host) return;
-      if (!document.hidden && !reduced.matches && !forced.matches) {
+      timer = undefined;
+      if (!host || !active) return;
+      if (!document.hidden) {
         const rect = host.getBoundingClientRect();
         const top = Math.max(0, rect.top) + 24;
         const bottom = Math.min(innerHeight, rect.bottom) - 24;
         const left = Math.max(0, rect.left) + 30;
         const right = Math.min(innerWidth, rect.right) - 30;
-        if (bottom > top && right > left && bursts.filter((b) => b.ambient).length < 12) {
+        const limit = lowPower.matches ? 3 : 12;
+        if (bottom > top && right > left && bursts.filter((b) => b.ambient).length < limit) {
           let x = left + Math.random() * (right - left);
           let y = top + Math.random() * (bottom - top);
           // Favor visible grid areas around the search box.
-          for (let attempt = 0; attempt < 5 && document.elementFromPoint(x, y)?.closest('form'); attempt++) {
+          const form = host.querySelector('form')?.getBoundingClientRect();
+          for (let attempt = 0; attempt < 5 && form && x >= form.left && x <= form.right && y >= form.top && y <= form.bottom; attempt++) {
             x = left + Math.random() * (right - left);
             y = top + Math.random() * (bottom - top);
           }
           const node = nearestNode(x, y, flowOffset());
           bursts.push({ ...node, born: performance.now(), flip: Math.random() < 0.5 ? -1 : 1, ambient: true });
-          if (!frame) frame = requestAnimationFrame(draw);
+          requestDraw();
         }
       }
-      timer = setTimeout(pulse, 240 + Math.random() * 180);
+      schedulePulse();
     }
 
-    resize();
+    function schedulePulse() {
+      if (!ambient || !active || timer) return;
+      timer = setTimeout(pulse, lowPower.matches ? 900 + Math.random() * 400 : 240 + Math.random() * 180);
+    }
+
+    function syncActivity() {
+      const next = inView && !document.hidden && !reduced.matches && !forced.matches &&
+        (ambient || !lowPower.matches);
+      if (next === active) return;
+      active = next;
+      if (active) {
+        resize();
+        schedulePulse();
+      } else {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        if (drawTimer) clearTimeout(drawTimer);
+        drawTimer = undefined;
+        if (timer) clearTimeout(timer);
+        timer = undefined;
+        bursts = [];
+        if (canvas) {
+          canvas.width = 1;
+          canvas.height = 1;
+        }
+      }
+    }
+
+    function preferenceChanged() {
+      syncActivity();
+      if (active) resize();
+    }
+
+    syncActivity();
     const observer = new ResizeObserver(resize);
     observer.observe(host);
+    const visibility = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncActivity();
+    }, { rootMargin: '160px' });
+    visibility.observe(host);
     host.addEventListener('pointermove', move);
-    if (ambient) timer = setTimeout(pulse, 350);
+    document.addEventListener('visibilitychange', syncActivity);
+    reduced.addEventListener('change', preferenceChanged);
+    forced.addEventListener('change', preferenceChanged);
+    lowPower.addEventListener('change', preferenceChanged);
     return () => {
       host.removeEventListener('pointermove', move);
       observer.disconnect();
+      visibility.disconnect();
+      document.removeEventListener('visibilitychange', syncActivity);
+      reduced.removeEventListener('change', preferenceChanged);
+      forced.removeEventListener('change', preferenceChanged);
+      lowPower.removeEventListener('change', preferenceChanged);
       cancelAnimationFrame(frame);
+      if (drawTimer) clearTimeout(drawTimer);
       if (timer) clearTimeout(timer);
     };
   }, [ambient]);

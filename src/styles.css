@@ -27,7 +27,65 @@ dd {
   margin: 0;
 }
 body {
-  background: radial-gradient(ellipse 720px 430px at 50% 360px, #f2eafb, transparent), #fcfbfe;
+  min-height: 100vh;
+  background: #fcfbfe;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse 760px 470px at 50% 38%, #eee4fa, transparent 75%);
+}
+.hero::before,
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('/flow-grid.svg');
+  background-size: 240px 320px;
+  background-attachment: fixed;
+  opacity: 0.62;
+  animation: flow-grid-up 10s linear infinite;
+}
+.hero::before {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+}
+header::before {
+  opacity: 0.75;
+}
+.cursor-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+@keyframes flow-grid-up {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 -320px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  header::before {
+    animation: none;
+  }
+  .cursor-grid {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .hero::before,
+  header::before,
+  .cursor-grid {
+    display: none;
+  }
 }
 header,
 .actions,
@@ -49,6 +107,9 @@ nav,
   justify-content: space-between;
 }
 header {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: 24px 5%;
   font-size: 21px;
   letter-spacing: -0.7px;
@@ -74,19 +135,22 @@ header a:hover {
   color: var(--accent);
 }
 main {
-  width: min(100% - 32px, 960px);
+  width: 100%;
   margin: auto;
   overflow-wrap: anywhere;
 }
-.hero,
 #guide,
 footer {
-  max-width: 800px;
+  width: min(100% - 32px, 800px);
   margin: auto;
+}
+main > #results {
+  width: min(100% - 32px, 960px);
+  margin-inline: auto;
 }
 .hero {
   text-align: center;
-  padding: clamp(54px, 10vh, 132px) 0 88px;
+  padding: clamp(54px, 10vh, 132px) max(16px, calc((100% - 800px) / 2)) 88px;
   min-height: 86svh;
 }
 h1 {
@@ -444,7 +508,7 @@ nav {
     font-size: 14px;
   }
   .hero {
-    padding: 50px 0;
+    padding: 50px 16px;
   }
   h1 {
     font-size: clamp(23px, 7.3vw, 38px);

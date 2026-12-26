@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { decodeInput, parseInput } from './core/smartInput';
 import { validateIdentifier } from './core';
 import { Anatomy, Results } from './Results';
+import { CursorGrid } from './CursorGrid';
 import { autoCompanyLookup, companyLookupAvailable } from './features/company-intelligence/lookupPolicy';
 import './styles.css';
 
@@ -116,6 +117,7 @@ export default function App() {
   return (
     <>
       <header id="top">
+        <CursorGrid />
         <strong>
           <img src="/decode.svg" width="32" height="32" alt="" /> Decode CIN
         </strong>
@@ -125,6 +127,7 @@ export default function App() {
       </header>
       <main>
         <div className="hero">
+          <CursorGrid ambient />
           <h1>
             More than just a number.
             <br />
